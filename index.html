@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planeador y Evaluador Malla Curricular - IE Rafael Uribe Uribe</title>
+    <meta name="description" content="Planeador curricular con IA para la Institución Educativa Rafael Uribe Uribe de Medellín. Genera planeaciones, talleres y exámenes tipo ICFES Saber al instante.">
+
+    <!-- CDN Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Local Styles -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+    <!-- PANEL DE CONFIGURACIÓN DE LA API KEY DE GEMINI -->
+    <div class="bg-indigo-900 text-white py-2 px-4 text-xs font-medium flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-yellow-400"></i>
+            <span>Integración IA Gemini (Actívala para generar Clases, Talleres y Exámenes 100% nuevos al instante)</span>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input 
+                type="password" 
+                id="api-key-input"
+                placeholder="Pega tu API Key de Gemini aquí..." 
+                class="px-3 py-1.5 bg-indigo-950 border border-indigo-700 rounded text-white outline-none focus:border-yellow-400 w-full sm:w-64 text-xs"
+            />
+            <button 
+                onclick="saveApiKey()"
+                class="bg-yellow-500 hover:bg-yellow-400 text-indigo-950 font-bold px-4 py-1.5 rounded transition whitespace-nowrap"
+            >
+                Guardar Clave
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERFAZ PRINCIPAL -->
+    <div id="app-container" class="no-print p-4 md:p-8 max-w-7xl mx-auto space-y-6">
+        
+        <header class="bg-red-800 text-white p-6 md:p-8 rounded-2xl shadow-xl border-b-8 border-yellow-500 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-6">
+                <div class="bg-white p-2 rounded-full shadow-inner flex-shrink-0 w-20 h-20 md:w-24 md:h-24 flex items-center justify-center">
+                    <span class="text-red-800 font-black text-2xl md:text-3xl tracking-tighter">RUU</span>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight drop-shadow-md">IE Rafael Uribe Uribe</h1>
+                    <p class="text-yellow-400 mt-2 text-lg font-medium tracking-wide">Malla Curricular, Planeador y Evaluaciones IA</p>
+                </div>
+            </div>
+            <div class="bg-blue-800 text-blue-50 p-4 rounded-xl shadow-inner text-sm font-bold border border-blue-600 flex flex-col items-center text-center">
+                <span class="uppercase tracking-widest text-xs text-blue-300 mb-1">Ciclo Académico</span>
+                <span class="text-lg">40 Semanas (13 - 13 - 14)</span>
+            </div>
+        </header>
+
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1 h-full bg-blue-600"></div>
+            <div>
+                <label class="block text-sm font-bold text-slate-500 uppercase tracking-wide mb-2">Asignatura</label>
+                <select id="subject-select" class="w-full p-3 bg-red-50 border border-red-200 rounded-lg focus:ring-2 focus:ring-red-600 font-bold text-red-900 outline-none transition cursor-pointer">
+                    <option value="Matematicas">Matemáticas (Incluye Estadística en 10° y 11°)</option>
+                    <option id="opt-estadistica" value="Estadistica">Estadística (Solo de 6° a 9°)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-slate-500 uppercase tracking-wide mb-2">Grado</label>
+                <select id="grade-select" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 font-bold text-blue-900 outline-none transition cursor-pointer"></select>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-slate-500 uppercase tracking-wide mb-2">Periodo</label>
+                <select id="period-select" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 font-bold text-blue-900 outline-none transition cursor-pointer"></select>
+            </div>
+        </section>
+
+        <div class="flex gap-2 border-b-2 border-slate-200 pb-px mt-8 overflow-x-auto" id="tabs-container">
+            <button id="tab-semanal" class="px-6 py-3 font-bold rounded-t-lg transition-colors flex items-center gap-2 whitespace-nowrap bg-blue-700 text-white">
+                <i data-lucide="calendar" class="w-5 h-5"></i> Planeador de Clase Explícito
+            </button>
+            <button id="tab-periodo" class="px-6 py-3 font-bold rounded-t-lg transition-colors flex items-center gap-2 whitespace-nowrap bg-slate-200 text-slate-500 hover:bg-slate-300">
+                <i data-lucide="layout-template" class="w-5 h-5"></i> Vista de Malla Curricular
+            </button>
+            <button id="tab-evaluaciones" class="px-6 py-3 font-bold rounded-t-lg transition-colors flex items-center gap-2 whitespace-nowrap bg-slate-200 text-slate-500 hover:bg-slate-300">
+                <i data-lucide="file-check-2" class="w-5 h-5"></i> Sistema de Evaluación (Pruebas Saber)
+            </button>
+        </div>
+
+        <div id="dynamic-view-container" class="fade-in"></div>
+    </div>
+
+    <!-- MODAL DE VISTA PREVIA (TALLERES Y EXAMENES) -->
+    <div id="modal-overlay" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-4 no-print">
+        <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh] fade-in">
+            <div class="p-4 border-b flex items-center justify-between bg-slate-50 flex-wrap gap-2">
+                <h3 class="font-bold text-slate-800 flex items-center gap-2 text-lg" id="modal-title-display">
+                    <i data-lucide="file-text" class="text-red-700"></i> Documento Curricular
+                </h3>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="ai-generator-btn" class="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-500 text-indigo-950 font-black text-xs rounded-lg shadow hover:opacity-95 transition flex items-center gap-1.5" onclick="triggerModalAIGeneration()">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-indigo-950"></i> ✨ Generar Nuevo con IA Gemini
+                    </button>
+                    <button id="toggle-student-btn" class="hidden px-4 py-2 bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg hover:bg-indigo-200 transition flex items-center gap-1" onclick="toggleStudentVersion()">
+                        <i data-lucide="users" class="w-4 h-4"></i> Versión Estudiante (Ocultar Respuestas)
+                    </button>
+                    <button class="p-2 hover:bg-slate-200 rounded-full transition text-slate-500" onclick="closeModal()">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-4 sm:p-8 overflow-y-auto flex-1 bg-slate-200">
+                <div class="bg-white mx-auto p-8 sm:p-12 shadow-md border border-slate-300 min-h-[600px] relative">
+                    <div id="print-content" class="text-black ai-content" style="font-family: Arial, sans-serif;"></div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t bg-white flex gap-4 justify-end items-center">
+                <span class="text-xs text-slate-500 mr-auto flex items-center gap-1">
+                    <i data-lucide="info" class="w-4 h-4 text-blue-500"></i> Listo para descargar o imprimir con membrete oficial
+                </span>
+                <button onclick="window.print()" class="px-6 py-2.5 bg-red-700 text-white rounded-lg font-bold hover:bg-red-800 flex items-center gap-2 transition shadow-sm">
+                    <i data-lucide="printer" class="w-5 h-5"></i> Imprimir / Guardar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA EXCLUSIVA PARA IMPRESIÓN NATIVA -->
+    <div id="native-print-view" class="print-only p-8 text-black bg-white min-h-screen font-sans"></div>
+
+    <!-- Local Script -->
+    <script src="./app.js"></script>
+</body>
+</html>

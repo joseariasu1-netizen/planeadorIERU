@@ -1,0 +1,122 @@
+/* ============================================
+   IE Rafael Uribe Uribe - Planeador Curricular
+   Estilos globales para Vercel
+   ============================================ */
+
+/* Estilos para impresión */
+@media print {
+    .no-print { display: none !important; }
+    .print-only { display: block !important; }
+    body { background-color: white !important; -webkit-print-color-adjust: exact; }
+    .page-break { page-break-before: always; }
+    .student-hidden { display: none !important; }
+}
+.print-only { display: none; }
+
+/* Animaciones */
+.fade-in { animation: fadeIn 0.4s ease-in-out; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+
+/* ============================================
+   Estilos de contenido rico (Plan de clase / IA)
+   ============================================ */
+.lesson-plan {
+    background: white; padding: 2rem; border-radius: 1rem;
+    border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); color: #334155;
+}
+.lesson-plan h1, .ai-content h1 {
+    font-size: 1.8rem; font-weight: 900; color: #1e293b;
+    margin-bottom: 0.5rem; line-height: 1.2;
+    border-bottom: 3px solid #f59e0b; padding-bottom: 0.5rem;
+}
+.lesson-plan h2, .ai-content h2 {
+    font-size: 1.4rem; font-weight: 800; color: #b91c1c;
+    margin-top: 1.5rem; margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+}
+.lesson-plan h3, .ai-content h3 {
+    font-size: 1.1rem; font-weight: 800; color: #1d4ed8;
+    margin-top: 1.25rem; margin-bottom: 0.5rem;
+}
+.lesson-plan p, .ai-content p { margin-bottom: 1rem; line-height: 1.6; }
+.lesson-plan ul, .ai-content ul { list-style-type: disc; padding-left: 2rem; margin-bottom: 1rem; }
+.lesson-plan ol, .ai-content ol { list-style-type: decimal; padding-left: 2rem; margin-bottom: 1rem; }
+.lesson-plan li, .ai-content li { margin-bottom: 0.5rem; line-height: 1.5; }
+.lesson-plan blockquote, .ai-content blockquote {
+    border-left: 4px solid #3b82f6; padding: 1rem; font-style: italic;
+    color: #1e40af; background: #eff6ff; margin-bottom: 1.5rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+.lesson-plan .theory-box {
+    background-color: #f8fafc; border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f172a; border-radius: 0.5rem;
+    padding: 1.5rem; margin: 1.5rem 0;
+    box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.06);
+}
+.lesson-plan .example-box {
+    background-color: #f0fdf4; border: 1px solid #bbf7d0;
+    border-left: 4px solid #22c55e; border-radius: 0.5rem;
+    padding: 1.5rem; margin: 1.5rem 0;
+}
+.lesson-plan .time-badge {
+    display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1;
+    padding: 0.25rem 0.75rem; border-radius: 9999px;
+    font-weight: 700; font-size: 0.85rem; color: #475569; margin-bottom: 1.5rem;
+}
+.math-formula {
+    display: inline-block; text-align: center; font-size: 1.1rem; font-weight: bold;
+    background: #f8fafc; padding: 0.2rem 0.5rem; border-radius: 0.25rem;
+    letter-spacing: 0.05em; color: #0f172a; margin: 0.5rem 0;
+}
+
+/* ============================================
+   Estilos de Examen Tipo ICFES
+   ============================================ */
+.exam-question {
+    margin-bottom: 2rem; break-inside: avoid;
+    padding-bottom: 1rem; border-bottom: 1px dashed #cbd5e1;
+}
+.exam-meta {
+    background-color: #f8fafc; border: 1px solid #e2e8f0;
+    padding: 0.75rem; border-radius: 0.5rem; font-size: 0.85rem;
+    color: #475569; margin-bottom: 1rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+}
+.exam-options { list-style-type: upper-alpha; margin-left: 1rem; margin-top: 1rem; }
+.exam-options li {
+    margin-bottom: 0.5rem; padding: 0.5rem;
+    border: 1px solid transparent; border-radius: 0.25rem;
+}
+.exam-options li.correct {
+    font-weight: bold; border-color: #22c55e;
+    background-color: #f0fdf4; color: #166534;
+}
+.justification-box {
+    background-color: #eff6ff; border-left: 4px solid #3b82f6;
+    padding: 1rem; margin-top: 1rem;
+    border-radius: 0 0.5rem 0.5rem 0; font-size: 0.9rem;
+}
+
+/* Tabla de especificaciones */
+.table-specs { width: 100%; border-collapse: collapse; margin-top: 1rem; margin-bottom: 2rem; font-size: 0.8rem; }
+.table-specs th, .table-specs td { border: 1px solid #cbd5e1; padding: 0.5rem; text-align: left; }
+.table-specs th { background-color: #f1f5f9; font-weight: bold; }
+
+/* Spinner de carga */
+.spinner {
+    border: 4px solid rgba(0,0,0,0.1); width: 24px; height: 24px;
+    border-radius: 50%; border-left-color: #d97706;
+    animation: spin 1s linear infinite; display: inline-block; vertical-align: middle;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
